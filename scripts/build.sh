@@ -7,10 +7,12 @@ PREFIX="${1:-/opt/felsoria}"
 JOBS="${2:-$(nproc)}"
 
 [ -f CMakeLists.txt ] || { echo "Run this from the FelsoriaPlayerbot source root." >&2; exit 1; }
-grep -q "felsoria-legion-linux" .linux-port-marker 2>/dev/null || {
-  echo "WARNING: patches/felsoria-linux-debian13.patch does not look applied." >&2
-  echo "         Apply it first: patch -p1 < patches/felsoria-linux-debian13.patch" >&2
-}
+# The port renames Json/features.h -> Json/json_features.h; that file only exists once patched.
+if [ ! -f src/server/game/Server/Json/json_features.h ]; then
+  echo "ERROR: the Linux patch does not look applied." >&2
+  echo "       Run: patch -p1 < patches/felsoria-linux-debian13.patch" >&2
+  exit 1
+fi
 
 mkdir -p build && cd build
 cmake .. \
