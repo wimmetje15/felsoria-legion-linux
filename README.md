@@ -57,7 +57,7 @@ See [docs/PITFALLS.md](docs/PITFALLS.md) for the full list and the reasoning beh
 ```bash
 git clone https://github.com/Felsoria/FelsoriaPlayerbot.git felsoria
 cd felsoria && git checkout 563e6a1ad9b934549d7afc79f1f2c5b082e58c44
-patch -p1 < /path/to/patches/felsoria-linux-debian13.patch
+git apply -3 /path/to/patches/felsoria-linux-debian13.patch   # git-format patch: 3-way applies
 
 sudo ../scripts/00-deps.sh                     # Debian/Ubuntu packages
 ../scripts/build.sh /opt/felsoria              # cmake + make -j$(nproc) + install
@@ -72,6 +72,33 @@ systemctl start felsoria
 tail -f /opt/felsoria/logs/Startup.log        # wait for "Project Felsoria (worldserver) ready..."
 tmux attach -t fworld                          # server console: account create <email> <password>
 ```
+
+## When upstream changes
+
+The port is a patch series pinned to one upstream commit (see [`UPSTREAM`](UPSTREAM)). Upstream
+moves often — the CI/SQL/docs commits usually touch no C++ at all, so most bumps apply cleanly.
+
+```bash
+scripts/update-upstream.sh <new-upstream-commit>   # applies the series on top of the new commit
+# conflicts? resolve them in .work/upstream, then:
+scripts/update-upstream.sh --finish
+```
+
+The script re-applies the series with `git apply -3`, regenerates
+`patches/felsoria-linux-debian13.patch`, rewrites the pin in `UPSTREAM`, and prints what is left.
+Checklist after a bump:
+
+1. **SQL must match.** The upstream release ZIP contains `database-manifest.json` with a
+   `source_commit`. Only pair the new source with the SQL of that same commit — mixing them makes
+   the worldserver updater drift (or fail on missing columns).
+2. **Rebuild and start** (`scripts/build.sh`, then `systemctl restart felsoria`). New upstream code
+   often brings *new instances of the same four error classes* documented in
+   [docs/PITFALLS.md](docs/PITFALLS.md) — missing transitive includes, MSVC idioms, Windows paths,
+   PCH ordering. Fix them inside the patch series, never as ad-hoc edits on the server.
+3. **Bump the numbers**: test matrix in this README, `UPSTREAM`, then commit and tag a patch level
+   (`v1.x`) so users can see which upstream commit a release targets.
+4. **Your running server**: snapshot/back up first. The extracted game data (`Data/`) stays valid
+   across patch-level updates; only the database schema may need a fresh import.
 
 ## Two silent data requirements
 

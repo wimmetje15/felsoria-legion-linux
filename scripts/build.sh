@@ -10,7 +10,7 @@ JOBS="${2:-$(nproc)}"
 # The port renames Json/features.h -> Json/json_features.h; that file only exists once patched.
 if [ ! -f src/server/game/Server/Json/json_features.h ]; then
   echo "ERROR: the Linux patch does not look applied." >&2
-  echo "       Run: patch -p1 < patches/felsoria-linux-debian13.patch" >&2
+  echo "       Run: git apply -3 patches/felsoria-linux-debian13.patch" >&2
   exit 1
 fi
 
