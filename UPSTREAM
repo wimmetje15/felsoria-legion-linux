@@ -1,6 +1,6 @@
 # Upstream pin for this port. Keep these three in sync: commit <-> SQL release <-> patch.
-commit=563e6a1ad9b934549d7afc79f1f2c5b082e58c44
+commit=a4c1abee240c3a0222af08dd45bcd70b4acae33d
 release=felsoria-v2
-sql_zip=Felsoria-Developer-V2-SQL-563e6a1ad9b9.zip
-validated=2026-11-27
+sql_zip=Felsoria-Developer-V2-SQL-a4c1abee240c.zip
+validated=2026-12-01
 notes=RAR5 v6 repack needs unrar>=7; extracted Server/Data 12.6 GB reused from Felsoria-Repack-V1.rar

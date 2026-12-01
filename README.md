@@ -16,7 +16,7 @@ scripted build/install steps. It has been built and started end-to-end on Debian
 | MySQL client | MariaDB Connector/C 11.8 (`default-libmysqlclient-dev`) |
 | Server DB | MariaDB 11.8 (MySQL 5.7-style dumps import cleanly) |
 | Build | 100%, 0 errors, 0 warnings (`make -j6`, ~1.5–2 h on 6 cores) |
-| Runtime | `World initialized in 0 minutes 18 seconds`, ports 1119/8081/8085, RSS ≈ 5.8 GB |
+| Runtime | `World initialized in 0 minutes 19 seconds`, ports 1119/8081/8085, RSS ≈ 5.8 GB |
 | Client login | **not tested** (needs the patched 7.3.5 build 26972 client) |
 
 ## What this patch does
@@ -42,7 +42,7 @@ See [docs/PITFALLS.md](docs/PITFALLS.md) for the full list and the reasoning beh
 
 1. **Source**: upstream at the commit that matches your SQL release — check
    `database-manifest.json` inside the SQL ZIP (`source_commit`). For `felsoria-v2` that is
-   `563e6a1ad9b934549d7afc79f1f2c5b082e58c44`.
+   `a4c1abee240c3a0222af08dd45bcd70b4acae33d`.
 2. **SQL**: `Felsoria-Developer-V2-SQL-<commit>.zip` from the upstream releases
    (`auth`, `characters`, `world` ≈ 545 MB, `hotfixes` ≈ 177 MB).
 3. **Game data**: extracted `dbc`, `gt`, `maps`, `vmaps`, `mmaps` for 7.3.5 build 26972
@@ -56,7 +56,7 @@ See [docs/PITFALLS.md](docs/PITFALLS.md) for the full list and the reasoning beh
 
 ```bash
 git clone https://github.com/Felsoria/FelsoriaPlayerbot.git felsoria
-cd felsoria && git checkout 563e6a1ad9b934549d7afc79f1f2c5b082e58c44
+cd felsoria && git checkout a4c1abee240c3a0222af08dd45bcd70b4acae33d
 git apply -3 /path/to/patches/felsoria-linux-debian13.patch   # git-format patch: 3-way applies
 
 sudo ../scripts/00-deps.sh                     # Debian/Ubuntu packages

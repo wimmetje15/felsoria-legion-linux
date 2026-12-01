@@ -822,7 +822,7 @@ index 37b78eb..65193fe 100644
  inline uint32 getMSTime()
  {
 diff --git a/src/common/Utilities/Util.cpp b/src/common/Utilities/Util.cpp
-index f3cef7d..26a1cc9 100644
+index b91debc..adb6fe3 100644
 --- a/src/common/Utilities/Util.cpp
 +++ b/src/common/Utilities/Util.cpp
 @@ -18,6 +18,15 @@
@@ -945,7 +945,7 @@ index 3ea683a..2a34960 100644
  #include "Log.h"
  #include "MapDefines.h"
 diff --git a/src/common/collision/Management/VMapManager2.cpp b/src/common/collision/Management/VMapManager2.cpp
-index d54f4f0..b968741 100644
+index 427e838..3797fb5 100644
 --- a/src/common/collision/Management/VMapManager2.cpp
 +++ b/src/common/collision/Management/VMapManager2.cpp
 @@ -17,6 +17,10 @@
@@ -960,19 +960,19 @@ index d54f4f0..b968741 100644
  #include <string>
  #include <sstream>
 diff --git a/src/common/collision/Management/VMapManager2.h b/src/common/collision/Management/VMapManager2.h
-index ac84d70..2fcf0f0 100644
+index 22aab13..21a2896 100644
 --- a/src/common/collision/Management/VMapManager2.h
 +++ b/src/common/collision/Management/VMapManager2.h
-@@ -20,6 +20,7 @@
- #define _VMAPMANAGER2_H
- 
+@@ -23,6 +23,7 @@
+ #include <boost/thread/shared_mutex.hpp>
+ #include <memory>
  #include <unordered_map>
 +#include <string>
  #include <vector>
  #include "Define.h"
  #include "IVMapManager.h"
 diff --git a/src/common/collision/Maps/MapTree.cpp b/src/common/collision/Maps/MapTree.cpp
-index 4f14926..05a1e49 100644
+index 1a5e9de..9e40c15 100644
 --- a/src/common/collision/Maps/MapTree.cpp
 +++ b/src/common/collision/Maps/MapTree.cpp
 @@ -17,6 +17,7 @@
@@ -984,7 +984,7 @@ index 4f14926..05a1e49 100644
  #include "VMapManager2.h"
  #include "VMapDefinitions.h"
 diff --git a/src/common/collision/Maps/MapTree.h b/src/common/collision/Maps/MapTree.h
-index 396a01f..b5a7230 100644
+index a305944..6e08cdc 100644
 --- a/src/common/collision/Maps/MapTree.h
 +++ b/src/common/collision/Maps/MapTree.h
 @@ -20,6 +20,9 @@
@@ -1833,7 +1833,7 @@ index 7ca4de5..41d4c59 100644
  	bool IsBGSchedule();
  
 diff --git a/src/server/game/AI/PlayerAI/BotBGAIMovement.cpp b/src/server/game/AI/PlayerAI/BotBGAIMovement.cpp
-index 86398ce..2312700 100644
+index 45ff673..b30d2c6 100644
 --- a/src/server/game/AI/PlayerAI/BotBGAIMovement.cpp
 +++ b/src/server/game/AI/PlayerAI/BotBGAIMovement.cpp
 @@ -1,5 +1,7 @@
@@ -1844,7 +1844,7 @@ index 86398ce..2312700 100644
  #include "CommandBG/FelsoriaGilneasWaterTraversal.h"
  #include "CommandBG/FelsoriaGilneasGroundPolicy.h"
  #include "CommandBG/FelsoriaGilneasExitRoutes.h"
-@@ -3095,7 +3097,7 @@ void BotBGAIMovement::TeleportToValidPosition()
+@@ -3134,7 +3136,7 @@ void BotBGAIMovement::TeleportToValidPosition()
      m_MovementTick = 0;
  }
  
@@ -1854,7 +1854,7 @@ index 86398ce..2312700 100644
      ++m_LastSyncTick;
      if (m_LastSyncTick <= 8 && !immed) return;
 diff --git a/src/server/game/AI/PlayerAI/BotBGAIMovement.h b/src/server/game/AI/PlayerAI/BotBGAIMovement.h
-index 504f4d5..1354404 100644
+index 662e585..c37ae68 100644
 --- a/src/server/game/AI/PlayerAI/BotBGAIMovement.h
 +++ b/src/server/game/AI/PlayerAI/BotBGAIMovement.h
 @@ -3,6 +3,7 @@
@@ -1873,7 +1873,7 @@ index 504f4d5..1354404 100644
 +	void SyncPosition(Position const& pos, bool immed = false);
  	bool CanMovementTo(float x, float y, float z);
  	bool CanDynamicOutdoorMovementTo(float x, float y, float z);
- 	bool SimulationMovementTo(float x, float y, float z, Position& outPos);
+     static bool StartWorldGraveyardExit(Player& player, Position const& graveyard, float radius);
 diff --git a/src/server/game/AI/PlayerAI/BotClassAI/BotDruidAI.cpp b/src/server/game/AI/PlayerAI/BotClassAI/BotDruidAI.cpp
 index 3ec4615..b462ce3 100644
 --- a/src/server/game/AI/PlayerAI/BotClassAI/BotDruidAI.cpp
@@ -2841,7 +2841,7 @@ index 9ac8f50..320ed9c 100644
  
  void DuelShamanAI::UpdateTalentType()
 diff --git a/src/server/game/AI/PlayerAI/BotFieldAI/BotFieldAI.cpp b/src/server/game/AI/PlayerAI/BotFieldAI/BotFieldAI.cpp
-index 84ecd8d..ae8bee3 100644
+index 1e7e93a..2fc472e 100644
 --- a/src/server/game/AI/PlayerAI/BotFieldAI/BotFieldAI.cpp
 +++ b/src/server/game/AI/PlayerAI/BotFieldAI/BotFieldAI.cpp
 @@ -1,4 +1,6 @@
@@ -2863,7 +2863,7 @@ index 84ecd8d..ae8bee3 100644
  
  BotFieldAI* BotFieldAI::debugFieldAI = NULL;
  
-@@ -279,10 +285,11 @@ void BotFieldAI::SetWarfareTarget(Unit* pTarget)
+@@ -318,10 +324,11 @@ void BotFieldAI::SetWarfareTarget(Unit* pTarget)
      m_WarfareTargetID=guid;
  }
  
@@ -2877,7 +2877,7 @@ index 84ecd8d..ae8bee3 100644
  }
  
  bool BotFieldAI::ProcessGroupInvite()
-@@ -858,7 +865,7 @@ void BotFieldAI::FleeMovement()
+@@ -897,7 +904,7 @@ void BotFieldAI::FleeMovement()
  {
  	if (/*me->IsStopped() && */!IsNotMovement())
  	{
@@ -2886,7 +2886,7 @@ index 84ecd8d..ae8bee3 100644
  		Unit* selectEnemy = NULL;
  		if (enemys.empty())
  		{
-@@ -900,7 +907,7 @@ void BotFieldAI::ProcessHealth()
+@@ -939,7 +946,7 @@ void BotFieldAI::ProcessHealth()
      if (ProcessLegionPvp(me->GetSelectedUnit())) return;
  	if (me->HasUnitState(UNIT_STATE_CASTING))
  		return;
@@ -2895,7 +2895,7 @@ index 84ecd8d..ae8bee3 100644
  	if (needHealth.empty())
  	{
  		ProcessCombat(me->GetSelectedUnit());
-@@ -1095,9 +1102,9 @@ void BotFieldAI::ChaseTarget(Unit* pTarget, bool isMelee, float range)
+@@ -1134,9 +1141,9 @@ void BotFieldAI::ChaseTarget(Unit* pTarget, bool isMelee, float range)
  	{
  		if (me->IsStopped())
  		{
@@ -2907,7 +2907,7 @@ index 84ecd8d..ae8bee3 100644
  			m_Movement->MovementTo(pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ());
  			//me->GetMotionMaster()->MovePoint(0, pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ());
  		}
-@@ -1155,7 +1162,7 @@ void BotFieldAI::SearchCreatureListFromRange(Unit* center, NearCreatureVec& near
+@@ -1194,7 +1201,7 @@ void BotFieldAI::SearchCreatureListFromRange(Unit* center, NearCreatureVec& near
  		}
  		else if (!selfFaction)
  		{
@@ -2917,7 +2917,7 @@ index 84ecd8d..ae8bee3 100644
  				nearCreatures.push_back(pCreature);
  		}
 diff --git a/src/server/game/AI/PlayerAI/BotFieldAI/BotFieldAI.h b/src/server/game/AI/PlayerAI/BotFieldAI/BotFieldAI.h
-index 8f2d20c..4dc1278 100644
+index b82d20d..9c29e17 100644
 --- a/src/server/game/AI/PlayerAI/BotFieldAI/BotFieldAI.h
 +++ b/src/server/game/AI/PlayerAI/BotFieldAI/BotFieldAI.h
 @@ -3,6 +3,8 @@
@@ -2929,7 +2929,7 @@ index 8f2d20c..4dc1278 100644
  #include "PvpLegionRotation.h"
  #include "BotActivityPolicy.h"
  #include "BotAISpells.h"
-@@ -40,10 +42,10 @@ public:
+@@ -45,10 +47,10 @@ public:
  	void SetDrivingPVP(bool driving);
  	void SetWarfareTarget(Unit* pTarget);
  	bool HasTeleport() { return !m_Teleporting.CanMovement(); }
@@ -4467,7 +4467,7 @@ index 96523ed..10d6da9 100644
  #include "PathfindingMgr.h"
  #include "WorldSession.h"
 diff --git a/src/server/game/AI/PlayerAI/BotWorldTravel.cpp b/src/server/game/AI/PlayerAI/BotWorldTravel.cpp
-index fbf5b45..d575bf7 100644
+index b600824..1b150bb 100644
 --- a/src/server/game/AI/PlayerAI/BotWorldTravel.cpp
 +++ b/src/server/game/AI/PlayerAI/BotWorldTravel.cpp
 @@ -1,4 +1,6 @@
@@ -4581,7 +4581,7 @@ index c6515d0..1b380be 100644
  #include "CreatureAIImpl.h"
  #include "InstanceScript.h"
 diff --git a/src/server/game/AI/ScriptedAI/ScriptedEscortAI.cpp b/src/server/game/AI/ScriptedAI/ScriptedEscortAI.cpp
-index 83c5e6f..acd3c69 100644
+index cac26e8..4cb47c6 100644
 --- a/src/server/game/AI/ScriptedAI/ScriptedEscortAI.cpp
 +++ b/src/server/game/AI/ScriptedAI/ScriptedEscortAI.cpp
 @@ -10,6 +10,7 @@
@@ -4593,7 +4593,7 @@ index 83c5e6f..acd3c69 100644
  #include "ScriptedCreature.h"
  #include "ScriptedEscortAI.h"
 diff --git a/src/server/game/AI/ScriptedAI/ScriptedEscortAI.h b/src/server/game/AI/ScriptedAI/ScriptedEscortAI.h
-index ea65db1..9c8f844 100644
+index 2e96fe6..e3b1fb2 100644
 --- a/src/server/game/AI/ScriptedAI/ScriptedEscortAI.h
 +++ b/src/server/game/AI/ScriptedAI/ScriptedEscortAI.h
 @@ -6,6 +6,7 @@
@@ -4837,7 +4837,7 @@ index b5ecbf3..ae07ad0 100644
  #include "AuctionHouseBot.h"
  
 diff --git a/src/server/game/BattlePay/BattlePayMgr.cpp b/src/server/game/BattlePay/BattlePayMgr.cpp
-index 85087ad..40a55a3 100644
+index e6b5f02..92064ae 100644
 --- a/src/server/game/BattlePay/BattlePayMgr.cpp
 +++ b/src/server/game/BattlePay/BattlePayMgr.cpp
 @@ -17,6 +17,10 @@
@@ -4852,7 +4852,7 @@ index 85087ad..40a55a3 100644
  #include "BattlePayMgr.h"
  #include "FelsoriaArtifactShopPolicy.h"
 diff --git a/src/server/game/BattlePay/BattlePayMgr.h b/src/server/game/BattlePay/BattlePayMgr.h
-index cbfb475..235292b 100644
+index 639ff73..b7ddb30 100644
 --- a/src/server/game/BattlePay/BattlePayMgr.h
 +++ b/src/server/game/BattlePay/BattlePayMgr.h
 @@ -20,6 +20,10 @@
@@ -4879,7 +4879,7 @@ index 4fedf35..483ae5c 100644
  #include <string>
  namespace FelsoriaArtifactApply
 diff --git a/src/server/game/BattlePay/FelsoriaBoost100.inc b/src/server/game/BattlePay/FelsoriaBoost100.inc
-index 4385e9c..2c1c121 100644
+index 667caa5..cbfb400 100644
 --- a/src/server/game/BattlePay/FelsoriaBoost100.inc
 +++ b/src/server/game/BattlePay/FelsoriaBoost100.inc
 @@ -1,3 +1,5 @@
@@ -7423,10 +7423,10 @@ index b824472..dbd1ad3 100644
  #include "ScriptedCreature.h"
  
 diff --git a/src/server/game/CMakeLists.txt b/src/server/game/CMakeLists.txt
-index 8fd8d76..b65210f 100644
+index ea14ba9..1a7b082 100644
 --- a/src/server/game/CMakeLists.txt
 +++ b/src/server/game/CMakeLists.txt
-@@ -52,7 +52,11 @@ set_target_properties(game
+@@ -57,7 +57,11 @@ set_target_properties(game
  
  # Generate precompiled header
  if (USE_COREPCH)
@@ -7763,7 +7763,7 @@ index d296171..4c7c7cf 100644
  
  class DB2HotfixGeneratorBase
 diff --git a/src/server/game/DataStores/DB2Stores.cpp b/src/server/game/DataStores/DB2Stores.cpp
-index 055c124..039dfdc 100644
+index ec5a55b..291f897 100644
 --- a/src/server/game/DataStores/DB2Stores.cpp
 +++ b/src/server/game/DataStores/DB2Stores.cpp
 @@ -16,6 +16,25 @@
@@ -7790,8 +7790,8 @@ index 055c124..039dfdc 100644
 +#include <cstdio>
 +#include <tuple>
  #include "DB2HotfixGenerator.h"
- #include "DB2Stores.h"
- #include "Common.h"
+ 
+ namespace FelsoriaNativeArtifactSkins { void RegisterHotfixes(); }
 diff --git a/src/server/game/DataStores/DB2Stores.h b/src/server/game/DataStores/DB2Stores.h
 index 11f1d96..766a5e0 100644
 --- a/src/server/game/DataStores/DB2Stores.h
@@ -8198,13 +8198,13 @@ index 398067f..98bdecf 100644
  
  struct EventObjectData
 diff --git a/src/server/game/Entities/GameObject/GameObject.cpp b/src/server/game/Entities/GameObject/GameObject.cpp
-index 85852fa..0ef68be 100644
+index c8175b7..832cce8 100644
 --- a/src/server/game/Entities/GameObject/GameObject.cpp
 +++ b/src/server/game/Entities/GameObject/GameObject.cpp
-@@ -17,6 +17,12 @@
-  */
+@@ -20,6 +20,12 @@
  
- #include "ArtifactPackets.h"
+ class Player;
+ namespace FelsoriaNativeArtifactSkins { void SyncEntitlementAtForge(Player& player); }
 +#include <cmath>
 +#include <sstream>
 +#include <string>
@@ -8505,7 +8505,7 @@ index eb81438..9985780 100644
  #include <array>
  #include <map>
 diff --git a/src/server/game/Entities/Player/Player.cpp b/src/server/game/Entities/Player/Player.cpp
-index 666056c..f259b99 100644
+index d51c491..99d2fed 100644
 --- a/src/server/game/Entities/Player/Player.cpp
 +++ b/src/server/game/Entities/Player/Player.cpp
 @@ -17,6 +17,26 @@
@@ -8536,7 +8536,7 @@ index 666056c..f259b99 100644
  #include "AchievementMgr.h"
  #include "Anticheat.h"
 diff --git a/src/server/game/Entities/Player/Player.h b/src/server/game/Entities/Player/Player.h
-index 5fb11a1..03e23d9 100644
+index 2c6b347..7c1317d 100644
 --- a/src/server/game/Entities/Player/Player.h
 +++ b/src/server/game/Entities/Player/Player.h
 @@ -20,6 +20,22 @@
@@ -8959,7 +8959,7 @@ index 4779b02..36b160c 100644
  struct AreaTriggerStruct
  {
 diff --git a/src/server/game/Globals/BattlePayData.cpp b/src/server/game/Globals/BattlePayData.cpp
-index a15aa40..31f3122 100644
+index 26df956..f8b9d4d 100644
 --- a/src/server/game/Globals/BattlePayData.cpp
 +++ b/src/server/game/Globals/BattlePayData.cpp
 @@ -17,6 +17,10 @@
@@ -9197,7 +9197,7 @@ index 0835972..cc3b8cd 100644
  #include "Object.h"
  #include "Player.h"
 diff --git a/src/server/game/Globals/ObjectMgr.cpp b/src/server/game/Globals/ObjectMgr.cpp
-index 474524e..b2c89bb 100644
+index f2db66c..abc2df6 100644
 --- a/src/server/game/Globals/ObjectMgr.cpp
 +++ b/src/server/game/Globals/ObjectMgr.cpp
 @@ -17,6 +17,15 @@
@@ -9217,7 +9217,7 @@ index 474524e..b2c89bb 100644
  #include "AreaTriggerData.h"
  #include "Chat.h"
 diff --git a/src/server/game/Globals/ObjectMgr.h b/src/server/game/Globals/ObjectMgr.h
-index e716e52..04bf6a1 100644
+index be06eb4..878cc59 100644
 --- a/src/server/game/Globals/ObjectMgr.h
 +++ b/src/server/game/Globals/ObjectMgr.h
 @@ -20,6 +20,14 @@
@@ -9490,7 +9490,7 @@ index 4947a77..5553323 100644
  class GroupMgr
  {
 diff --git a/src/server/game/Guilds/Guild.cpp b/src/server/game/Guilds/Guild.cpp
-index 23e29bb..af1daaf 100644
+index 73e6009..fd5fa9c 100644
 --- a/src/server/game/Guilds/Guild.cpp
 +++ b/src/server/game/Guilds/Guild.cpp
 @@ -17,6 +17,12 @@
@@ -9523,7 +9523,7 @@ index 32ee3b4..2837bf5 100644
  #include "ObjectGuid.h"
  #include "SharedDefines.h"
 diff --git a/src/server/game/Guilds/GuildFinderMgr.cpp b/src/server/game/Guilds/GuildFinderMgr.cpp
-index 8293086..8a04669 100644
+index bf88d09..c1ab4e9 100644
 --- a/src/server/game/Guilds/GuildFinderMgr.cpp
 +++ b/src/server/game/Guilds/GuildFinderMgr.cpp
 @@ -16,6 +16,10 @@
@@ -9606,7 +9606,7 @@ index 11427da..eccc844 100644
  #include "BattlegroundMgr.h"
  #include "Chat.h"
 diff --git a/src/server/game/Handlers/BattlePayHandler.cpp b/src/server/game/Handlers/BattlePayHandler.cpp
-index b7598c5..e47b266 100644
+index e9c0ccc..640f498 100644
 --- a/src/server/game/Handlers/BattlePayHandler.cpp
 +++ b/src/server/game/Handlers/BattlePayHandler.cpp
 @@ -16,6 +16,9 @@
@@ -9617,8 +9617,8 @@ index b7598c5..e47b266 100644
 +#include <vector>
 +#include <string>
  #include "BattlePayMgr.h"
+ #include "CharacterService.h"
  #include "BattlePayData.h"
- #include "ObjectMgr.h"
 diff --git a/src/server/game/Handlers/BattlePetHandler.cpp b/src/server/game/Handlers/BattlePetHandler.cpp
 index 9f77472..bc4fe00 100644
 --- a/src/server/game/Handlers/BattlePetHandler.cpp
@@ -9772,7 +9772,7 @@ index 7357109..a6a7ab9 100644
  #include "CharacterData.h"
  #include "GuildMgr.h"
 diff --git a/src/server/game/Handlers/HotfixHandler.cpp b/src/server/game/Handlers/HotfixHandler.cpp
-index 96a7503..b75cde0 100644
+index 9ae3bc4..2ef97e8 100644
 --- a/src/server/game/Handlers/HotfixHandler.cpp
 +++ b/src/server/game/Handlers/HotfixHandler.cpp
 @@ -17,6 +17,7 @@
@@ -9798,7 +9798,7 @@ index b865ab7..7f0a38f 100644
  #include "ItemPackets.h"
  #include "TradeData.h"
 diff --git a/src/server/game/Handlers/LootHandler.cpp b/src/server/game/Handlers/LootHandler.cpp
-index 887709d..82b304b 100644
+index 6ceee20..1ed1f1c 100644
 --- a/src/server/game/Handlers/LootHandler.cpp
 +++ b/src/server/game/Handlers/LootHandler.cpp
 @@ -17,6 +17,7 @@
@@ -12943,7 +12943,7 @@ index 78edaed..a706201 100644
  #include "SharedDefines.h"
  #include "DatabaseEnv.h"
 diff --git a/src/server/game/PlayerBot/PlayerBotMgr.cpp b/src/server/game/PlayerBot/PlayerBotMgr.cpp
-index 4a7c68b..f1a542e 100644
+index 3d3358f..414e3fd 100644
 --- a/src/server/game/PlayerBot/PlayerBotMgr.cpp
 +++ b/src/server/game/PlayerBot/PlayerBotMgr.cpp
 @@ -1,4 +1,11 @@
@@ -12958,7 +12958,7 @@ index 4a7c68b..f1a542e 100644
  #include "FelsoriaDynamicBotMetrics.h"
  #include "FelsoriaDynamicLifecycle.h"
  #include "FelsoriaDynamicPartyPolicy.h"
-@@ -621,7 +628,7 @@ void PlayerBotMgr::SwitchPlayerBotAI(Player* player, PlayerBotAIType aiType, boo
+@@ -640,7 +647,7 @@ void PlayerBotMgr::SwitchPlayerBotAI(Player* player, PlayerBotAIType aiType, boo
  
  std::string PlayerBotMgr::GetPlayerLinkText(Player const* player) const
  {
@@ -12967,7 +12967,7 @@ index 4a7c68b..f1a542e 100644
      if (player->GetTeamId() == TeamId::TEAM_ALLIANCE)
          return "|cff0000ff|Hplayer:" + name + "|h[" + name + "]|h|r";
      else if (player->GetTeamId() == TeamId::TEAM_HORDE)
-@@ -776,7 +783,7 @@ void PlayerBotMgr::InitializeCreatePlayerBotName()
+@@ -795,7 +802,7 @@ void PlayerBotMgr::InitializeCreatePlayerBotName()
          do
          {
              Field* fields = result->Fetch();
@@ -12976,7 +12976,7 @@ index 4a7c68b..f1a542e 100644
              if (dbName.size() > 0)
                  allName.push_back(dbName);
          } while (result->NextRow());
-@@ -790,7 +797,7 @@ void PlayerBotMgr::InitializeCreatePlayerBotName()
+@@ -809,7 +816,7 @@ void PlayerBotMgr::InitializeCreatePlayerBotName()
          do
          {
              Field* fields = result2->Fetch();
@@ -12985,7 +12985,7 @@ index 4a7c68b..f1a542e 100644
              if (dbName.size() > 0)
                  allArenaName.push_back(dbName);
          } while (result2->NextRow());
-@@ -1166,7 +1173,7 @@ void PlayerBotMgr::SupplementAccount()
+@@ -1185,7 +1192,7 @@ void PlayerBotMgr::SupplementAccount()
      {
          ++m_LastBotAccountIndex;
          char indexText[25] ={ 0 };
@@ -12994,7 +12994,7 @@ index 4a7c68b..f1a542e 100644
          std::string userName = "playerbot";
          userName += indexText;
          if (AccountMgr::CreateAccount(userName, "botxxx") == AccountOpResult::AOR_OK)
-@@ -1199,10 +1206,10 @@ void PlayerBotMgr::SupplementAccount()
+@@ -1218,10 +1225,10 @@ void PlayerBotMgr::SupplementAccount()
  void PlayerBotMgr::DestroyBotMail(uint32 guid)
  {
      char sql[256] ={ 0 };
@@ -13007,7 +13007,7 @@ index 4a7c68b..f1a542e 100644
      //CharacterDatabase.Execute(sql);
      PreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_MAIL_ITEMS);
      stmt->setUInt32(0, guid);
-@@ -5910,7 +5917,7 @@ void PlayerBotMgr::OnlinePlayerBotByGUIDQueue()
+@@ -6318,7 +6325,7 @@ void PlayerBotMgr::OnlinePlayerBotByGUIDQueue()
  {
      while (!m_DelayOnlineBots.empty())
      {
@@ -13017,13 +13017,13 @@ index 4a7c68b..f1a542e 100644
          if (AddNewPlayerBotByGUID(guid))
              return;
 diff --git a/src/server/game/PlayerBot/PlayerBotMgr.h b/src/server/game/PlayerBot/PlayerBotMgr.h
-index b4e78ef..be13541 100644
+index 2191d98..e5cc359 100644
 --- a/src/server/game/PlayerBot/PlayerBotMgr.h
 +++ b/src/server/game/PlayerBot/PlayerBotMgr.h
-@@ -3,6 +3,13 @@
- #define __PLAYERBOTMGR_H__
+@@ -4,6 +4,13 @@
  
  #include "FelsoriaDynamicLifecycle.h"
+ #include "FelsoriaResurrectionRecovery.h"
 +#include <mutex>
 +#include <vector>
 +#include <string>
@@ -14388,7 +14388,7 @@ index 1faae84..a524ce5 100644
  namespace WorldPackets
  {
 diff --git a/src/server/game/Server/PlayerBotSession.cpp b/src/server/game/Server/PlayerBotSession.cpp
-index a030086..abbc2d1 100644
+index cd08b5d..e719937 100644
 --- a/src/server/game/Server/PlayerBotSession.cpp
 +++ b/src/server/game/Server/PlayerBotSession.cpp
 @@ -1,5 +1,11 @@
@@ -14404,13 +14404,13 @@ index a030086..abbc2d1 100644
  #include "FelsoriaBGRoleBalance.h"
  #include "MapManager.h"
 diff --git a/src/server/game/Server/PlayerBotSession.h b/src/server/game/Server/PlayerBotSession.h
-index aed59c3..32ba558 100644
+index 5b8520d..020c495 100644
 --- a/src/server/game/Server/PlayerBotSession.h
 +++ b/src/server/game/Server/PlayerBotSession.h
-@@ -3,6 +3,9 @@
- #define __PlayerBotSESSION_H
+@@ -4,6 +4,9 @@
  
  #include "WorldSession.h"
+ #include "Position.h"
 +#include <string>
 +#include <list>
 +#include <memory>
@@ -15235,7 +15235,7 @@ index 5b72b6b..0899cd0 100644
  #include "Log.h"
  #include "ObjectMgr.h"
 diff --git a/src/server/game/World/World.cpp b/src/server/game/World/World.cpp
-index 235ae67..d1a8e14 100644
+index e04e1dd..f729489 100644
 --- a/src/server/game/World/World.cpp
 +++ b/src/server/game/World/World.cpp
 @@ -21,6 +21,20 @@
@@ -15259,7 +15259,7 @@ index 235ae67..d1a8e14 100644
  #include <atomic>
  #include <boost/algorithm/string.hpp>
  
-@@ -118,11 +132,11 @@
+@@ -119,11 +133,11 @@
  #include "PlayerBotTalkMgr.h"
  #include "AIWaypointsMgr.h"
  #include "WorldSocket.h"
@@ -15451,7 +15451,7 @@ index 0dd72f7..9dc595b 100644
  #include "AccountMgr.h"
  #include "ObjectAccessor.h"
 diff --git a/src/server/scripts/Commands/cs_battlepay.cpp b/src/server/scripts/Commands/cs_battlepay.cpp
-index b2fb86e..e63a21c 100644
+index f71fa7f..32dded6 100644
 --- a/src/server/scripts/Commands/cs_battlepay.cpp
 +++ b/src/server/scripts/Commands/cs_battlepay.cpp
 @@ -1,4 +1,5 @@
@@ -18414,7 +18414,7 @@ index e7abfbe..726d92e 100644
  enum Says
  {
 diff --git a/src/server/scripts/Legion/TheNighthold/boss_star_augur_etraeus.cpp b/src/server/scripts/Legion/TheNighthold/boss_star_augur_etraeus.cpp
-index 112df38..a6678fa 100644
+index eb05752..d421c8b 100644
 --- a/src/server/scripts/Legion/TheNighthold/boss_star_augur_etraeus.cpp
 +++ b/src/server/scripts/Legion/TheNighthold/boss_star_augur_etraeus.cpp
 @@ -1,4 +1,7 @@
@@ -18523,7 +18523,7 @@ index d6a3629..63c2af2 100644
  enum Spells
  {
 diff --git a/src/server/scripts/Legion/TombOfSargeras/boss_FallenAvatar.cpp b/src/server/scripts/Legion/TombOfSargeras/boss_FallenAvatar.cpp
-index 317ec88..07ed661 100644
+index 213f369..3f92b9b 100644
 --- a/src/server/scripts/Legion/TombOfSargeras/boss_FallenAvatar.cpp
 +++ b/src/server/scripts/Legion/TombOfSargeras/boss_FallenAvatar.cpp
 @@ -1,4 +1,9 @@
@@ -18895,7 +18895,7 @@ index 4a5a415..eefe532 100644
  
  
 diff --git a/src/server/scripts/Legion/warden_prison.cpp b/src/server/scripts/Legion/warden_prison.cpp
-index 2ddb48e..0ee2940 100644
+index 44237b6..73a6e8c 100644
 --- a/src/server/scripts/Legion/warden_prison.cpp
 +++ b/src/server/scripts/Legion/warden_prison.cpp
 @@ -1,4 +1,5 @@
@@ -22382,7 +22382,7 @@ index a468bc0..b318feb 100644
  #include "Timer.h"
  
 diff --git a/src/tools/mmaps_generator/TerrainBuilder.cpp b/src/tools/mmaps_generator/TerrainBuilder.cpp
-index 8199772..9ffb56c 100644
+index c4987f0..bb71958 100644
 --- a/src/tools/mmaps_generator/TerrainBuilder.cpp
 +++ b/src/tools/mmaps_generator/TerrainBuilder.cpp
 @@ -17,6 +17,11 @@
